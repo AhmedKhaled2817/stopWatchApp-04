@@ -1,0 +1,37 @@
+<div class="stopWatch-container">
+    <h2>Stop Watch</h2>
+    <p class="time" [class.pulse]="stopWatch.isRunning">
+        {{stopWatch.timeWithSecond |number:'1.1-1'}}
+        Seconds
+    </p>
+
+    <div class="stopWatch-btns">
+        <button (click)="toggleStartStop()">
+            {{stopWatch.isRunning? 'stop' : 'start'}}
+        </button>
+
+        <button (click)="addLap()" [disabled]="!stopWatch.isRunning">
+            add lap
+        </button>
+        
+        <button (click)="clearLaps()" [disabled]="!laps.length">
+            clear laps
+        </button>
+
+        <button (click)="reset()" [disabled]="!stopWatch.timeWithSecond">
+            reset
+        </button>
+
+    </div>
+
+    <!-- show laps -->
+    @if(laps.length>0){
+        <ul class="laps">
+            @for(lap of laps; let i=$index; track i){
+                <li>
+                    Lap {{i+1}}: {{lap| number:'1.1-1'}} Seconds
+                </li>
+            }
+        </ul>
+    }
+</div> 

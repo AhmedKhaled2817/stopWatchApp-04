@@ -1,0 +1,139 @@
+.stopWatch-container{
+    max-width: 400px;
+    margin: 50px auto;
+    padding: 10px;
+    border-radius: 0.9rem;
+    background-color: #f9f9f9;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    text-align: center;
+    
+    h2{
+        margin-bottom: 15px;
+        font-size: 24px;
+        color: #333;
+    }
+    .time{
+        font-size: 22px;
+        font-weight: bold;
+        color: #007bff;
+        margin-bottom: 20px;
+        &.pulse{
+            animation: pulse 1s ease-in-out ;
+        }
+    }
+
+    .stopWatch-btns{
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    button{
+        padding: 10px 16px;
+        border: none;
+        border-radius: 8px;
+        color: #fff;
+        font-size: 16px;
+        cursor: pointer;
+        transition:  background-color 0.4s ease-in-out;
+        &:disabled{
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+        &:first-child{
+            background-color: #28a745;
+            &:hover{
+                background-color: #218838;
+            }
+        }
+        &:nth-child(2){
+            background-color: #007bff;
+            &:hover{
+                background-color: #0056b3;
+            }
+        }
+        &:nth-child(3){
+            background-color: #ffc107;
+            &:hover{
+                background-color: #e0a800;
+            }
+        }
+
+        &:last-child{
+            background-color: #dc3545;
+            &:hover{
+                background-color: #c82333;
+            }
+        }
+        &:disabled{
+            background-color: #ccc;
+        }
+    }
+
+    .laps{
+        list-style: none;
+        padding: 0;
+        margin-top: 15px;
+        max-height: 200px;
+        border-top: 1px solid #eee;
+        overflow-y: auto;
+        scrollbar-width: thin;
+        scrollbar-color: #007bff #f1f1f1;
+
+        li{
+            display: flex;
+            justify-content:space-between;
+            align-items: center;
+            padding: 8px 12px;
+            margin: 5px 0;
+            background-color: #f8f9fa;
+            border-radius: 15px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+
+        }
+    }
+
+}
+
+
+// Keyframes
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+
+// Responsive
+@media (max-width: 480px) {
+    .stopWatch-container {
+        max-width: 95%;
+        margin: 20px auto;
+        padding: 15px;
+        
+        .stopWatch-btns {
+            flex-direction: column;   
+            gap: 12px;
+            
+            button {
+                width: 100%;            
+                font-size: 18px;      
+                padding: 12px 0;
+            }
+        }
+        
+        .time {
+        font-size: 20px;
+    }
+
+    h2 {
+        font-size: 22px;
+    }
+}
+}
