@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, Renderer2 } from '@angular/core';
 import { StopWatchState } from '../stop-watch-state';
 
 @Component({
@@ -7,7 +7,40 @@ import { StopWatchState } from '../stop-watch-state';
   templateUrl: './stop-watch-list.component.html',
   styleUrls: ['./stop-watch-list.component.scss']
 })
-export class StopWatchListComponent {
+export class StopWatchListComponent implements OnInit, OnDestroy{
+
+  private KeyListener!: () => void;
+
+  constructor( private render:Renderer2){}
+
+  ngOnInit(): void {
+    this.KeyListener=this.render.listen('window','keydown',(e:KeyboardEvent)=>{
+      switch(e.code){
+        case 'Space':
+          e.preventDefault();
+          this.toggleStartStop();
+          break;
+          case 'KeyL':
+            this.addLap();
+            break;
+            case 'KeyR':
+              this.reset();
+              break;
+              case 'KeyC':
+                this.clearLaps();
+                break;
+                case 'KeyS':
+                  this.stop();
+                  break;
+      }
+    })
+  }
+
+  ngOnDestroy(): void {
+    if(this.KeyListener){
+      this.KeyListener();
+    }
+  }
 
   stopWatch:StopWatchState={
     timeWithSecond:0,
@@ -16,6 +49,7 @@ export class StopWatchListComponent {
   };
 
   laps:number[]=[];
+
 
   toggleStartStop(){
     (this.stopWatch.isRunning)? this.stop() : this.start();
